@@ -3,6 +3,7 @@
 
 using System;
 using Avalonia;
+using Pandora.CLI;
 using ReactiveUI.Avalonia;
 
 namespace Pandora;
@@ -13,8 +14,13 @@ internal sealed class Program
 	// SynchronizationContext-reliant code before AppMain is called: things aren't initialized
 	// yet and stuff might break.
 	[STAThread]
-	public static void Main(string[] args) =>
-		BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+	public static int Main(string[] args)
+	{
+		if (HeadlessApp.ShouldRun(args))
+			return HeadlessApp.Run();
+
+		return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+	}
 
 	// Avalonia configuration, don't remove; also used by visual designer.
 	public static AppBuilder BuildAvaloniaApp() =>

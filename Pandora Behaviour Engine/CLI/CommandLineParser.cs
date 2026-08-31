@@ -18,6 +18,7 @@ public sealed class CommandLineParser
 	private readonly Option<bool> _autoRunOption;
 	private readonly Option<bool> _autoCloseOption;
 	private readonly Option<bool> _skyrimDebug64Option;
+	private readonly Option<bool> _headlessOption;
 
 	public CommandLineParser()
 	{
@@ -29,12 +30,18 @@ public sealed class CommandLineParser
 		_autoCloseOption = new("--auto_close", ["-ac"]);
 		_skyrimDebug64Option = new("--skyrim_debug64");
 
+		_headlessOption = new("--headless", ["-hl"])
+		{
+			Description = "Run the engine once without a window and exit (console mode)",
+		};
+
 		_rootCommand = [];
 		_rootCommand.Options.Add(_outputOption);
 		_rootCommand.Options.Add(_tesvOption);
 		_rootCommand.Options.Add(_autoRunOption);
 		_rootCommand.Options.Add(_autoCloseOption);
 		_rootCommand.Options.Add(_skyrimDebug64Option);
+		_rootCommand.Options.Add(_headlessOption);
 	}
 
 	public LaunchOptions Parse(string[] args)
@@ -45,6 +52,7 @@ public sealed class CommandLineParser
 		bool autoRun = false;
 		bool autoClose = false;
 		bool debug64 = false;
+		bool headless = false;
 
 		_rootCommand.SetAction(result =>
 		{
@@ -53,6 +61,7 @@ public sealed class CommandLineParser
 			autoRun = result.GetValue(_autoRunOption);
 			autoClose = result.GetValue(_autoCloseOption);
 			debug64 = result.GetValue(_skyrimDebug64Option);
+			headless = result.GetValue(_headlessOption);
 		});
 
 		PreprocessArguments(args, _rootCommand, true);
@@ -71,7 +80,7 @@ public sealed class CommandLineParser
 			parseResult.Invoke();
 		}
 
-		return new LaunchOptions(output, tesv, autoRun, autoClose, debug64);
+		return new LaunchOptions(output, tesv, autoRun, autoClose, debug64, headless);
 	}
 
 	/// <summary>

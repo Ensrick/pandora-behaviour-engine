@@ -10,5 +10,6 @@ public sealed record LaunchOptions(
 	DirectoryInfo? SkyrimGameDirectory,
 	bool AutoRun,
 	bool AutoClose,
-	bool UseSkyrimDebug64
+	bool UseSkyrimDebug64,
+	bool Headless
 );
